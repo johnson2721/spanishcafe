@@ -131,8 +131,6 @@ scripts/serve-static.mjs    # Local preview server for out/
 
 ## 📋 Menu Items
 
-Prices were updated (+KSh 10 on the board, with the new dish prices below).
-
 | Item | Price |
 |------|-------|
 | Tea | KSh 30 |
@@ -145,34 +143,17 @@ Prices were updated (+KSh 10 on the board, with the new dish prices below).
 | Ugali | KSh 40 |
 | Ugali Mara | KSh 80 |
 | Ugali Kienyeji (Managu) | KSh 100 |
-| Beans | KSh 60 |
+| Beans | KSh 80 |
 | Dengu (Green Grams) | KSh 80 |
 | Minji Mix | KSh 70 |
 | Githeri Mix | KSh 60 |
-| Mukimo | KSh 60 |
+| Mukimo | KSh 80 |
 | Sukuma Wiki | KSh 50 |
 | Chapati | KSh 30 |
 | Eggs | KSh 80 each |
 | Kienyeji Eggs | KSh 100 each |
 
 Menu photos for the new dishes live in `public/images/menu/` (see `CREDITS.md` for sources); the rest are served from Pexels.
-
-------|-------|
-| Tea | KSh 20 |
-| Mandazi | KSh 10 |
-| Ugali | KSh 30 |
-| Beans | KSh 50 |
-| Sukuma Wiki | KSh 40 |
-| Chapati | KSh 20 |
-| Eggs | KSh 30 each |
-| Kienyeji Eggs | KSh 35 each |
-| Chips | KSh 50 |
-| Milk (Cup) | KSh 30 |
-| Milk (Litre) | KSh 50 |
-| Minji Mix | KSh 60 |
-| Githeri Mix | KSh 50 |
-| Mala | KSh 30/cup |
-| Mukimo | KSh 50 |
 
 ---
 
