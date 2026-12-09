@@ -13,7 +13,15 @@ export interface MenuItem {
  * base path on GitHub Pages (`/spanishcafe`), which is empty everywhere else.
  */
 const ASSET_BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const localImage = (file: string) => `${ASSET_BASE}/images/menu/${file}`;
+
+/**
+ * Bump this whenever a photo in `public/images/menu` is replaced, so browsers
+ * fetch the new picture instead of showing the one they cached.
+ */
+const ASSET_VERSION = "3";
+
+const localImage = (file: string) =>
+  `${ASSET_BASE}/images/menu/${file}?v=${ASSET_VERSION}`;
 
 export const menuItems: MenuItem[] = [
   /* ------------------------------------------------------------- beverages */
