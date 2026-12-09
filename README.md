@@ -134,7 +134,7 @@ scripts/serve-static.mjs    # Local preview server for out/
 | Item | Price |
 |------|-------|
 | Tea | KSh 30 |
-| Uji | KSh 30 |
+| Uji (Porridge) | KSh 30 |
 | Milk (Cup) | KSh 40 |
 | Milk (Litre) | KSh 60 |
 | Mala | KSh 40 |

@@ -9,7 +9,7 @@ To change a picture, drop your own photo in this folder with the same file name 
 | File | Dish | Source |
 |------|------|--------|
 | `tea.jpg` | Tea (milky Kenyan chai, enamel mugs) | https://weeatatlast.com/kenyan-tangawizi-chai-ginger-tea/ |
-| `uji.jpg` | Uji (millet porridge) | https://cultureatz.com/uji-kenyan-fermented-porridge/ |
+| `uji.jpg` | Uji (millet porridge, Kenyan) | https://kenyanfoodjournal.com/uji-recipe-kenyan-traditional-porridge/ |
 | `milk-cup.jpg` | Milk (Cup) — hot mug of milk | generated for this project (AI image, no third-party rights) |
 | `milk-litre.jpg` | Milk (Litre) | https://www.pexels.com/photo/glass-bottle-with-milk-on-table-5946755 |
 | `mala.jpg` | Mala (sour milk) | https://cookpad.com/eng/recipes/12944013 |
@@ -26,7 +26,7 @@ To change a picture, drop your own photo in this folder with the same file name 
 | `sukuma-wiki.jpg` | Sukuma Wiki | https://foreignfork.com/sukuma-wiki/ |
 | `chapati.jpg` | Chapati | https://tastythriftytimely.com/kenyan-chapati-recipe-soft-flaky/ |
 | `eggs.jpg` | Eggs (fried, on toast) | https://www.pinterest.com/ideas/fried-eggs/925456239676 |
-| `kienyeji-eggs.jpg` | Kienyeji Eggs | https://bellafam.co.ke/products/tray-of-eggs-kienyeji |
+| `kienyeji-eggs.jpg` | Kienyeji Eggs (fried) | https://www.pinterest.com/ideas/sunnyside-up-eggs/922126773596 |
 
 Note: these are recipe-blog photos used here as placeholders. They are fine for a
 demo/preview, but for a commercial launch the café should swap in its own photos of

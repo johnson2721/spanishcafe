@@ -18,7 +18,7 @@ const ASSET_BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
  * Bump this whenever a photo in `public/images/menu` is replaced, so browsers
  * fetch the new picture instead of showing the one they cached.
  */
-const ASSET_VERSION = "4";
+const ASSET_VERSION = "5";
 
 const localImage = (file: string) =>
   `${ASSET_BASE}/images/menu/${file}?v=${ASSET_VERSION}`;
@@ -35,7 +35,7 @@ export const menuItems: MenuItem[] = [
   },
   {
     id: "uji",
-    name: "Uji",
+    name: "Uji (Porridge)",
     description: "Warm millet porridge — smooth, filling and lightly sweetened.",
     price: 30,
     category: "Beverages",
@@ -187,7 +187,7 @@ export const menuItems: MenuItem[] = [
   {
     id: "kienyeji_eggs",
     name: "Kienyeji Eggs",
-    description: "Organic village eggs, rich in nutrients.",
+    description: "Organic village (free-range) eggs, fried fresh to order.",
     price: 100,
     category: "Protein",
         image: localImage("kienyeji-eggs.jpg"),
