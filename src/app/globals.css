@@ -1145,6 +1145,51 @@ body {
   background: #20b856;
 }
 
+/* Lipwa (PayHero) M-PESA payment button */
+.btn-lipwa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, #16a34a, #0f7a37);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 800;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 6px 18px rgba(22, 163, 74, 0.35);
+}
+
+.btn-lipwa:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #15803d, #0b5f2a);
+  box-shadow: 0 10px 24px rgba(22, 163, 74, 0.45);
+}
+
+.btn-lipwa:active {
+  transform: translateY(0);
+}
+
+.order-result .btn-lipwa {
+  display: inline-flex;
+  width: auto;
+  margin-top: 8px;
+  margin-right: 8px;
+}
+
+.btn-lipwa:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .btn-retry {
   display: inline-flex;
   align-items: center;
