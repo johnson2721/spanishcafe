@@ -1218,6 +1218,9 @@ function OrderForm({
                       {orderResult.emailMessage && orderResult.emailMessage.length < 110
                         ? ` (${orderResult.emailMessage})`
                         : ""}
+                      {orderResult.emailMessage && /activat/i.test(orderResult.emailMessage) ? (
+                        <> — open ddeltaj@gmail.com and confirm the formsubmit.co activation mail, once.</>
+                      ) : null}
                       .{" "}
                       {orderResult.emailLink && (
                         <a href={orderResult.emailLink} style={{ color: "var(--orange)", fontWeight: 600 }}>
