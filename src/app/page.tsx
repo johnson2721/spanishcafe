@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { menuItems, categories } from "@/lib/menuItems";
 import type { MenuItem } from "@/lib/menuItems";
-import { buildLipwaUrl, createOrderLocally } from "@/lib/orderClient";
+import { buildLipwaUrl, createOrderLocally, emailOrder, submittedAtLabel } from "@/lib/orderClient";
 import type { OrderPayload } from "@/lib/orderClient";
 
 /**
@@ -146,6 +146,11 @@ interface OrderResult {
   message: string;
   /** "server" = saved by the Node API, "whatsapp" = static hosting handoff */
   delivery?: "server" | "whatsapp";
+  /** `mailto:` link that carries the full order to the café inbox. */
+  emailLink?: string;
+  /** Progress of the automatic order email. */
+  emailStatus?: "sending" | "sent" | "failed";
+  emailMessage?: string;
 }
 
 interface Toast {
@@ -1175,8 +1180,9 @@ function OrderForm({
                 <strong>Thank you for ordering from SPANISH CAFE.</strong><br />
                 {orderResult.delivery === "whatsapp" ? (
                   <>
-                    Your order summary is ready. Tap the WhatsApp button below to send it to
-                    the café so the kitchen can start preparing it.
+                    WhatsApp should have opened with your order already typed out — just press
+                    <strong> Send </strong> there. If it did not open, tap the green button below.
+                    A copy is also being emailed to the café.
                   </>
                 ) : (
                   <>Your order has been received and is now being prepared.</>
@@ -1197,6 +1203,30 @@ function OrderForm({
                   <i className="fab fa-whatsapp" style={{ fontSize: 20 }} />
                   {orderResult.delivery === "whatsapp" ? "Send Order via WhatsApp" : "Send Copy via WhatsApp"}
                 </a>
+              )}
+              {orderResult.delivery === "whatsapp" && (
+                <div style={{ marginTop: 14, fontSize: 13, lineHeight: 1.5 }}>
+                  {orderResult.emailStatus === "sending" && <span>✉️ Emailing a copy to ddeltaj@gmail.com…</span>}
+                  {orderResult.emailStatus === "sent" && (
+                    <span style={{ color: "var(--green)", fontWeight: 600 }}>
+                      ✉️ Order emailed to ddeltaj@gmail.com
+                    </span>
+                  )}
+                  {orderResult.emailStatus === "failed" && (
+                    <span>
+                      ✉️ The automatic email did not go through
+                      {orderResult.emailMessage && orderResult.emailMessage.length < 110
+                        ? ` (${orderResult.emailMessage})`
+                        : ""}
+                      .{" "}
+                      {orderResult.emailLink && (
+                        <a href={orderResult.emailLink} style={{ color: "var(--orange)", fontWeight: 600 }}>
+                          Email it yourself
+                        </a>
+                      )}
+                    </span>
+                  )}
+                </div>
               )}
             </div>
           ) : (
@@ -1471,6 +1501,40 @@ export default function Home() {
       if (data.success) {
         setOrderResult(data);
         setLastWhatsappUrl(data.whatsappUrl ?? "");
+
+        // Open WhatsApp with the order already typed out. This runs before any
+        // await so the browser still treats it as part of the customer's click;
+        // if a popup blocker stops it, the button below does the same job.
+        if (data.delivery === "whatsapp" && data.whatsappUrl) {
+          try {
+            window.open(data.whatsappUrl, "_blank", "noopener,noreferrer");
+          } catch {
+            // ignored — the "Send Order via WhatsApp" button is the fallback
+          }
+        }
+
+        // Email the order to the café straight away. On a Node host the API has
+        // already sent it; on static hosting we post it to the mail relay here.
+        if (data.delivery === "whatsapp" && data.orderNumber) {
+          const payload = formData as OrderPayload;
+          const orderItems = payload.items ?? [];
+          const total = typeof data.grandTotal === "number" ? data.grandTotal : 0;
+          setOrderResult((prev) =>
+            prev ? { ...prev, emailStatus: "sending", emailMessage: "Emailing the order to the café…" } : prev,
+          );
+          emailOrder(payload, orderItems, data.orderNumber, total, submittedAtLabel()).then((outcome) => {
+            setOrderResult((prev) =>
+              prev
+                ? {
+                    ...prev,
+                    emailStatus: outcome.ok ? "sent" : "failed",
+                    emailMessage: outcome.message,
+                  }
+                : prev,
+            );
+            if (outcome.ok) addToast("success", "✉️ Order emailed to the café as well.");
+          });
+        }
         addToast(
           "success",
           data.delivery === "whatsapp"
