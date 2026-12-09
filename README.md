@@ -145,7 +145,7 @@ scripts/serve-static.mjs    # Local preview server for out/
 | Ugali Kienyeji (Managu) | KSh 100 |
 | Beans | KSh 80 |
 | Dengu (Green Grams) | KSh 80 |
-| Minji Mix | KSh 70 |
+| Minji Mix | KSh 100 |
 | Githeri Mix | KSh 60 |
 | Mukimo | KSh 80 |
 | Sukuma Wiki | KSh 50 |

@@ -125,7 +125,7 @@ export const menuItems: MenuItem[] = [
     id: "minji_mix",
     name: "Minji Mix",
     description: "Delicious green peas mix, hearty and filling.",
-    price: 70,
+    price: 100,
     category: "Main Course",
         image: localImage("minji-mix.jpg"),
   },
