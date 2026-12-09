@@ -13,7 +13,7 @@ To change a picture, drop your own photo in this folder with the same file name 
 | `milk-cup.jpg` | Milk (Cup) | https://www.vecteezy.com/free-photos/glass-of-milk |
 | `milk-litre.jpg` | Milk (Litre) | https://www.pexels.com/photo/glass-bottle-with-milk-on-table-5946755 |
 | `mala.jpg` | Mala (sour milk) | https://cookpad.com/eng/recipes/12944013 |
-| `mandazi.jpg` | Mandazi | https://www.jocooks.com/recipes/mandazi-african-donuts/ |
+| `mandazi.jpg` | Mandazi (plain golden, no icing sugar) | https://dishanddelights.com/easy-mandazi-recipe-golden-kenyan-donuts/ |
 | `chips.jpg` | Chips | https://theforkedspoon.com/french-fries |
 | `ugali.jpg` | Ugali | https://www.espritkitchen.com/ugali-kenyan/ |
 | `ugali-mara.jpg` | Ugali Mara | https://www.earthriselive.org/countries/kenya/learn/ugali |
@@ -25,7 +25,7 @@ To change a picture, drop your own photo in this folder with the same file name 
 | `mukimo.jpg` | Mukimo | https://www.worldvision.org/hunger-news-stories/in-the-kitchen-mukimo-recipe |
 | `sukuma-wiki.jpg` | Sukuma Wiki | https://foreignfork.com/sukuma-wiki/ |
 | `chapati.jpg` | Chapati | https://tastythriftytimely.com/kenyan-chapati-recipe-soft-flaky/ |
-| `eggs.jpg` | Eggs | https://www.familyfoodonthetable.com/hard-boiled-eggs/ |
+| `eggs.jpg` | Eggs (fried, on toast) | https://www.pinterest.com/ideas/fried-eggs/925456239676 |
 | `kienyeji-eggs.jpg` | Kienyeji Eggs | https://bellafam.co.ke/products/tray-of-eggs-kienyeji |
 
 Note: these are recipe-blog photos used here as placeholders. They are fine for a
