@@ -534,6 +534,9 @@ function MenuSection({ cart, onToggle, onQtyChange }: {
   );
 }
 
+/** Shown in the footer so it is obvious which version of the page a visitor is looking at. */
+const SITE_UPDATED = "19 Nov 2026";
+
 // ===================== GALLERY =====================
 const galleryIds = [
   "dengu",
@@ -1317,6 +1320,9 @@ function Footer() {
           <p style={{ marginTop: 8 }}>Fresh • Affordable • Delicious</p>
           <p style={{ marginTop: 8, fontSize: 12 }}>
             📍 Nairobi, Kenya &nbsp;|&nbsp; 📞 +254 723 085 103 &nbsp;|&nbsp; ✉️ ddeltaj@gmail.com
+          </p>
+          <p style={{ marginTop: 6, fontSize: 11, opacity: 0.55 }}>
+            Menu &amp; contact details updated {SITE_UPDATED}
           </p>
         </div>
       </footer>
