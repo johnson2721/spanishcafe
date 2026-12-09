@@ -209,6 +209,15 @@ export async function emailOrder(
     "Full order": buildOrderText(payload, items, orderNumber, grandTotal, submittedAt),
   };
 
+  // One retry: mobile connections drop the first request often enough to matter.
+  const first = await postOrderEmail(fields);
+  if (first.ok) return first;
+  await new Promise((resolve) => setTimeout(resolve, 1200));
+  const second = await postOrderEmail(fields);
+  return second.ok ? second : { ...second, message: first.message || second.message };
+}
+
+async function postOrderEmail(fields: Record<string, string>): Promise<EmailOutcome> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12000);
 
