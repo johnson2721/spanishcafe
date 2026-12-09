@@ -10,12 +10,12 @@ To change a picture, drop your own photo in this folder with the same file name 
 |------|------|--------|
 | `tea.jpg` | Tea (milky Kenyan chai, enamel mugs) | https://weeatatlast.com/kenyan-tangawizi-chai-ginger-tea/ |
 | `uji.jpg` | Uji (millet porridge) | https://cultureatz.com/uji-kenyan-fermented-porridge/ |
-| `milk-cup.jpg` | Milk (Cup) | https://www.vecteezy.com/free-photos/glass-of-milk |
+| `milk-cup.jpg` | Milk (Cup) — hot mug of milk | generated for this project (AI image, no third-party rights) |
 | `milk-litre.jpg` | Milk (Litre) | https://www.pexels.com/photo/glass-bottle-with-milk-on-table-5946755 |
 | `mala.jpg` | Mala (sour milk) | https://cookpad.com/eng/recipes/12944013 |
 | `mandazi.jpg` | Mandazi (plain golden, no icing sugar) | https://dishanddelights.com/easy-mandazi-recipe-golden-kenyan-donuts/ |
 | `chips.jpg` | Chips | https://theforkedspoon.com/french-fries |
-| `ugali.jpg` | Ugali | https://www.espritkitchen.com/ugali-kenyan/ |
+| `ugali.jpg` | Ugali (plain, no greens) | https://nairobikitchen.blogspot.com/2017/07/how-to-cook-perfect-ugali.html |
 | `ugali-mara.jpg` | Ugali Mara | https://www.earthriselive.org/countries/kenya/learn/ugali |
 | `ugali-kienyeji.jpg` | Ugali Kienyeji (Managu) | https://www.chefadora.com/peggykim/the-green-and-grain-trio-ugali-managu-and-wimbi-harmony-paoh2vpbth |
 | `beans.jpg` | Beans (maharagwe ya nazi) | https://forkwardkitchen.com/recipes/maharagwe-ya-nazi-recipe-kenyan-coconut-beans |
