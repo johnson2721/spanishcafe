@@ -11,7 +11,7 @@
 
 - 🎨 **Beautiful UI** – warm restaurant colors, Poppins typography, fully responsive
 - 🛒 **Live Order Summary** – cart with quantities and a running grand total
-- 📱 **M-PESA payments** – Pochi la Biashara details with confirmation-code capture
+- 📱 **M-PESA payments** – PayHero **Lipwa** payment page (`lipwa.link/10283`) with the order total and reference pre-filled, plus the Pochi la Biashara details and confirmation-code capture
 - 💬 **WhatsApp hand-off** – every order produces a prefilled WhatsApp message for +254 110 666 172
 - 🧾 **Order numbers** – generated per order and saved in the browser for reference
 - 📧 **Optional server backend** – Postgres + Drizzle + Nodemailer in `backend/` (saves orders and emails the café when deployed to a Node host)
@@ -37,7 +37,14 @@ The public site is a **static export**, so it runs with no server at all:
 
 1. The customer fills the order form (all validation happens in the browser).
 2. An order number (`SC-…`) is generated and the order is saved to `localStorage`.
-3. A prefilled WhatsApp message is opened so the café receives the order instantly.
+3. When M-PESA is selected, a **"Pay KSh X with M-PESA"** button opens the café's Lipwa page with the cart total already filled in:
+
+   ```
+   https://lipwa.link/10283?amount=<order total>&reference=<order number>
+   ```
+
+   The same button is shown on the order confirmation, always using the auto-calculated total, so the customer never types an amount.
+4. A prefilled WhatsApp message is opened so the café receives the order instantly.
 
 If you later host the app on a **Node** host (Vercel, Railway, VPS) *and* move the backend routes into `src/app/api`, the same form posts to `/api/orders` instead: the order is stored in Postgres and emailed to `ddeltaj@gmail.com`. See [`backend/README.md`](backend/README.md).
 

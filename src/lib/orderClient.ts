@@ -16,6 +16,22 @@
 export const CAFE_WHATSAPP_NUMBER = "254110666172";
 export const ORDERS_STORAGE_KEY = "spanishcafe:orders";
 
+/**
+ * PayHero "Lipwa" payment page for the café's M-PESA channel.
+ * `?amount=` pre-fills the amount on the payment page (verified against the live
+ * link), `?reference=` tags the payment so it reconciles to the order number.
+ */
+export const LIPWA_PAYMENT_URL = "https://lipwa.link/10283";
+
+export function buildLipwaUrl(amount: number, reference?: string): string {
+  const params = new URLSearchParams();
+  const rounded = Math.round(Number(amount));
+  if (Number.isFinite(rounded) && rounded > 0) params.set("amount", String(rounded));
+  if (reference) params.set("reference", reference);
+  const query = params.toString();
+  return query ? `${LIPWA_PAYMENT_URL}?${query}` : LIPWA_PAYMENT_URL;
+}
+
 export interface OrderItemInput {
   id: string;
   name: string;
@@ -49,6 +65,8 @@ export interface OrderOutcome {
   orderNumber?: string;
   grandTotal?: number;
   whatsappUrl?: string;
+  /** Pre-filled Lipwa (M-PESA) payment page for this order, when M-PESA is chosen. */
+  lipwaUrl?: string;
   delivery?: "server" | "whatsapp";
 }
 
@@ -162,6 +180,7 @@ export function createOrderLocally(payload: OrderPayload): OrderOutcome {
   const orderNumber = generateOrderNumber();
   const submittedAt = submittedAtLabel();
   const whatsappUrl = buildWhatsAppUrl(payload, items, orderNumber, grandTotal, submittedAt);
+  const lipwaUrl = paymentMethod === "mpesa" ? buildLipwaUrl(grandTotal, orderNumber) : undefined;
 
   saveOrderLocally({
     success: true,
@@ -169,6 +188,7 @@ export function createOrderLocally(payload: OrderPayload): OrderOutcome {
     orderNumber,
     grandTotal,
     whatsappUrl,
+    lipwaUrl,
     delivery: "whatsapp",
     id: orderNumber,
     payload,
@@ -183,6 +203,7 @@ export function createOrderLocally(payload: OrderPayload): OrderOutcome {
     orderNumber,
     grandTotal,
     whatsappUrl,
+    lipwaUrl,
     delivery: "whatsapp",
   };
 }

@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { menuItems, categories } from "@/lib/menuItems";
 import type { MenuItem } from "@/lib/menuItems";
-import { createOrderLocally } from "@/lib/orderClient";
+import { buildLipwaUrl, createOrderLocally } from "@/lib/orderClient";
 import type { OrderPayload } from "@/lib/orderClient";
 
 /**
@@ -13,6 +13,9 @@ import type { OrderPayload } from "@/lib/orderClient";
  *   are completed in the browser and handed to WhatsApp instead.
  */
 const ORDERS_API_ENDPOINT = process.env.NEXT_PUBLIC_ORDERS_API ?? "/api/orders";
+
+const sanitizePaymentMethod = (formData: Record<string, unknown>): string =>
+  String(formData.paymentMethod ?? "").toLowerCase();
 
 // ===================== TYPES =====================
 interface CartItem {
@@ -26,6 +29,8 @@ interface OrderResult {
   orderNumber?: string;
   grandTotal?: number;
   whatsappUrl?: string;
+  /** Pre-filled Lipwa (M-PESA) payment page, used when M-PESA is selected. */
+  lipwaUrl?: string;
   message: string;
   /** "server" = saved by the Node API, "whatsapp" = static hosting handoff */
   delivery?: "server" | "whatsapp";
@@ -502,6 +507,22 @@ function MpesaCard({
           <span style={{ fontSize: 22, fontWeight: 900 }}>KSh {grandTotal.toLocaleString()}</span>
         </div>
 
+        {/* PayHero "Lipwa" payment page — amount and order reference are pre-filled */}
+        {grandTotal > 0 && (
+          <a
+            href={buildLipwaUrl(grandTotal)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-lipwa"
+          >
+            <i className="fas fa-mobile-alt" style={{ fontSize: 18 }} />
+            Pay KSh {grandTotal.toLocaleString()} with M-PESA
+          </a>
+        )}
+        <div style={{ fontSize: 11, opacity: 0.8, marginBottom: 16, textAlign: "center" }}>
+          Opens our secure Lipwa payment page with the amount already filled in.
+        </div>
+
         <ol className="mpesa-steps">
           {[
             "Open M-PESA on your phone",
@@ -935,6 +956,12 @@ function OrderForm({
                   <span>Order Number: <strong style={{ color: "var(--green)" }}>{orderResult.orderNumber}</strong></span>
                 )}
               </div>
+              {orderResult.lipwaUrl && (
+                <a href={orderResult.lipwaUrl} target="_blank" rel="noopener noreferrer" className="btn-lipwa">
+                  <i className="fas fa-mobile-alt" style={{ fontSize: 20 }} />
+                  Pay KSh {(orderResult.grandTotal ?? 0).toLocaleString()} with M-PESA
+                </a>
+              )}
               {orderResult.whatsappUrl && (
                 <a href={orderResult.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
                   <i className="fab fa-whatsapp" style={{ fontSize: 20 }} />
@@ -1185,6 +1212,12 @@ export default function Home() {
 
       if (!data) {
         data = createOrderLocally(formData as OrderPayload);
+      }
+
+      // M-PESA always gets a pre-filled Lipwa payment page, whichever path created the order.
+      if (data.success && !data.lipwaUrl && sanitizePaymentMethod(formData) === "mpesa") {
+        const total = typeof data.grandTotal === "number" ? data.grandTotal : 0;
+        if (total > 0) data.lipwaUrl = buildLipwaUrl(total, data.orderNumber);
       }
 
       if (data.success) {
