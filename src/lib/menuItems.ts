@@ -23,7 +23,7 @@ export const menuItems: MenuItem[] = [
     description: "Fresh hot tea prepared with premium milk.",
     price: 30,
     category: "Beverages",
-    image: "https://images.pexels.com/photos/8696759/pexels-photo-8696759.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        image: localImage("tea.jpg"),
   },
   {
     id: "uji",
@@ -40,7 +40,7 @@ export const menuItems: MenuItem[] = [
     description: "Fresh whole milk served in a cup.",
     price: 40,
     category: "Beverages",
-    image: "https://images.pexels.com/photos/19378972/pexels-photo-19378972.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        image: localImage("milk-cup.jpg"),
     unit: "cup",
   },
   {
@@ -49,7 +49,7 @@ export const menuItems: MenuItem[] = [
     description: "Fresh whole milk, one full litre.",
     price: 60,
     category: "Beverages",
-    image: "https://images.pexels.com/photos/19378972/pexels-photo-19378972.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        image: localImage("milk-litre.jpg"),
     unit: "litre",
   },
   {
@@ -69,7 +69,7 @@ export const menuItems: MenuItem[] = [
     description: "Fresh soft mandazi, perfectly fried to golden perfection.",
     price: 20,
     category: "Snacks",
-    image: "https://images.pexels.com/photos/20067069/pexels-photo-20067069.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
+        image: localImage("mandazi.jpg"),
   },
   {
     id: "chips",
@@ -77,7 +77,7 @@ export const menuItems: MenuItem[] = [
     description: "Golden crispy fries, seasoned to perfection.",
     price: 100,
     category: "Snacks",
-    image: "https://images.pexels.com/photos/5041473/pexels-photo-5041473.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        image: localImage("chips.jpg"),
   },
 
   /* ----------------------------------------------------------- main course */
@@ -87,7 +87,7 @@ export const menuItems: MenuItem[] = [
     description: "Freshly prepared maize meal, a Kenyan staple.",
     price: 40,
     category: "Main Course",
-    image: "https://images.pexels.com/photos/17486836/pexels-photo-17486836.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        image: localImage("ugali.jpg"),
   },
   {
     id: "ugali_mara",
@@ -111,7 +111,7 @@ export const menuItems: MenuItem[] = [
     description: "Delicious beans cooked to perfection with spices.",
     price: 80,
     category: "Main Course",
-    image: "https://images.pexels.com/photos/32612769/pexels-photo-32612769.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        image: localImage("beans.jpg"),
   },
   {
     id: "dengu",
@@ -127,7 +127,7 @@ export const menuItems: MenuItem[] = [
     description: "Delicious green peas mix, hearty and filling.",
     price: 70,
     category: "Main Course",
-    image: "https://images.pexels.com/photos/32986452/pexels-photo-32986452.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        image: localImage("minji-mix.jpg"),
   },
   {
     id: "githeri_mix",
@@ -135,7 +135,7 @@ export const menuItems: MenuItem[] = [
     description: "Traditional Kenyan githeri, nutritious and satisfying.",
     price: 60,
     category: "Main Course",
-    image: "https://images.pexels.com/photos/32986467/pexels-photo-32986467.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        image: localImage("githeri-mix.jpg"),
   },
   {
     id: "mukimo",
@@ -153,7 +153,7 @@ export const menuItems: MenuItem[] = [
     description: "Fresh vegetables cooked with onions and seasoning.",
     price: 50,
     category: "Vegetables",
-    image: "https://images.pexels.com/photos/17486827/pexels-photo-17486827.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        image: localImage("sukuma-wiki.jpg"),
   },
 
   /* ----------------------------------------------------------------- bread */
@@ -163,7 +163,7 @@ export const menuItems: MenuItem[] = [
     description: "Soft layered chapati, freshly made from scratch.",
     price: 30,
     category: "Bread",
-    image: "https://images.pexels.com/photos/20434734/pexels-photo-20434734.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        image: localImage("chapati.jpg"),
   },
 
   /* --------------------------------------------------------------- protein */
@@ -173,7 +173,7 @@ export const menuItems: MenuItem[] = [
     description: "Fresh farm eggs, cooked your way.",
     price: 80,
     category: "Protein",
-    image: "https://images.pexels.com/photos/33489605/pexels-photo-33489605.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        image: localImage("eggs.jpg"),
     unit: "each",
   },
   {
@@ -182,7 +182,7 @@ export const menuItems: MenuItem[] = [
     description: "Organic village eggs, rich in nutrients.",
     price: 100,
     category: "Protein",
-    image: "https://images.pexels.com/photos/33489599/pexels-photo-33489599.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        image: localImage("kienyeji-eggs.jpg"),
     unit: "each",
   },
 ];
