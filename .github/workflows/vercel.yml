@@ -1,0 +1,61 @@
+name: Deploy to Vercel
+
+# Pushes to main already publish the site to GitHub Pages (see pages.yml).
+# This workflow adds a second home on Vercel — a git-based deploy with no
+# manual steps once the token exists.
+#
+# One-time setup (owner):
+#   1. Create a token: https://vercel.com/account/tokens  -> "Create Token"
+#   2. Repo -> Settings -> Secrets and variables -> Actions -> New repository secret
+#        VERCEL_TOKEN      = the token you just created
+#        VERCEL_ORG_ID     = team_hMIWzLsVQNFmjepNSdxlxa1U   (Johnsonfx team)
+#        VERCEL_PROJECT_ID = leave empty on the first run; Vercel prints the id
+#                            once the project exists, then paste it here.
+#
+# Until VERCEL_TOKEN exists the workflow exits cleanly instead of failing.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy to Vercel
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check for a Vercel token
+        id: guard
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Vercel skipped::Add the VERCEL_TOKEN repository secret to enable Vercel deploys."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.guard.outputs.skip == 'false'
+
+      - uses: actions/setup-node@v4
+        if: steps.guard.outputs.skip == 'false'
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Deploy
+        if: steps.guard.outputs.skip == 'false'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          # The café site runs in static mode (browser + WhatsApp hand-off), so
+          # never point it at a server API that does not exist here.
+          NEXT_PUBLIC_ORDERS_API: ""
+        run: npx --yes vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"
