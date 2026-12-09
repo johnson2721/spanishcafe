@@ -250,7 +250,7 @@ export function generateOrderEmailHtml(data: EmailData): string {
           <tr>
             <td style="padding: 30px; text-align: center; border-top: 1px solid #f0e8d8; margin-top: 20px;">
               <p style="margin: 0 0 6px; color: #e67e22; font-weight: 700; font-size: 16px;">☕ SPANISH CAFE</p>
-              <p style="margin: 0 0 4px; color: #888; font-size: 13px;">📞 +254110666172</p>
+              <p style="margin: 0 0 4px; color: #888; font-size: 13px;">📞 +254723085103</p>
               <p style="margin: 0 0 4px; color: #888; font-size: 13px;">📧 ddeltaj@gmail.com</p>
               <p style="margin: 0 0 16px; color: #888; font-size: 13px;">⏰ Mon–Sun: 6:00 AM – 10:00 PM</p>
               <div style="background: #f5f0e8; border-radius: 8px; padding: 10px 16px; display: inline-block;">

@@ -1239,7 +1239,7 @@ function Contact() {
             </p>
             <div className="contact-items">
               {[
-                { icon: "fa-phone", label: "Phone / WhatsApp", value: "+254 110 666 172" },
+                { icon: "fa-phone", label: "Phone / WhatsApp", value: "+254 723 085 103", href: "tel:+254723085103" },
                 { icon: "fa-envelope", label: "Email Address", value: "ddeltaj@gmail.com" },
                 { icon: "fa-clock", label: "Opening Hours", value: "6:00 AM – 10:00 PM" },
                 { icon: "fa-calendar-alt", label: "Operating Days", value: "Monday – Sunday" },
@@ -1250,7 +1250,13 @@ function Contact() {
                   </div>
                   <div>
                     <div className="contact-item-label">{item.label}</div>
-                    <div className="contact-item-value">{item.value}</div>
+                    {"href" in item && item.href ? (
+                      <a className="contact-item-value" href={item.href} style={{ color: "inherit", textDecoration: "none" }}>
+                        {item.value}
+                      </a>
+                    ) : (
+                      <div className="contact-item-value">{item.value}</div>
+                    )}
                   </div>
                 </div>
               ))}
@@ -1310,7 +1316,7 @@ function Footer() {
           <p>Serving Fresh Food Every Day ❤️</p>
           <p style={{ marginTop: 8 }}>Fresh • Affordable • Delicious</p>
           <p style={{ marginTop: 8, fontSize: 12 }}>
-            📍 Nairobi, Kenya &nbsp;|&nbsp; 📞 +254 110 666 172 &nbsp;|&nbsp; ✉️ ddeltaj@gmail.com
+            📍 Nairobi, Kenya &nbsp;|&nbsp; 📞 +254 723 085 103 &nbsp;|&nbsp; ✉️ ddeltaj@gmail.com
           </p>
         </div>
       </footer>
@@ -1331,7 +1337,7 @@ function FloatingButtons({ whatsappUrl }: { whatsappUrl: string }) {
   return (
     <>
       <a
-        href={whatsappUrl || `https://wa.me/254110666172`}
+        href={whatsappUrl || `https://wa.me/254723085103`}
         target="_blank"
         rel="noopener noreferrer"
         className="floating-btn whatsapp-float"

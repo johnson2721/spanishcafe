@@ -12,7 +12,7 @@
 - 🎨 **Beautiful UI** – warm restaurant colors, Poppins typography, fully responsive
 - 🛒 **Live Order Summary** – cart with quantities and a running grand total
 - 📱 **M-PESA payments** – PayHero **Lipwa** payment page (`lipwa.link/10283`) with the order total and reference pre-filled, plus the Pochi la Biashara details and confirmation-code capture
-- 💬 **WhatsApp hand-off** – every order produces a prefilled WhatsApp message for +254 110 666 172
+- 💬 **WhatsApp hand-off** – every order produces a prefilled WhatsApp message for +254 723 085 103
 - 🧾 **Order numbers** – generated per order and saved in the browser for reference
 - 📧 **Optional server backend** – Postgres + Drizzle + Nodemailer in `backend/` (saves orders and emails the café when deployed to a Node host)
 - ✨ **Polished motion** – organised scroll reveals with staggered timing, animated hero (floating food emojis, drifting glow, shimmering headline), count-up stats, hover lift/zoom on cards, a "three friendly steps" strip, a live *open now* pill and today's hours highlighted — all disabled automatically for `prefers-reduced-motion`
@@ -160,7 +160,7 @@ Every menu photo is stored locally in `public/images/menu/` (1000x750 JPEG) and 
 ## 📞 Business Info
 
 - **Business:** SPANISH CAFE
-- **Phone/WhatsApp:** +254 110 666 172
+- **Phone/WhatsApp:** +254 723 085 103
 - **Email:** ddeltaj@gmail.com
 - **Payment:** M-PESA – Pochi la Biashara (0713851716)
 - **Hours:** Monday–Sunday, 6:00 AM – 10:00 PM

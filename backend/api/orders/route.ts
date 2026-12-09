@@ -213,7 +213,7 @@ export async function POST(req: NextRequest) {
       `Date: ${submittedAt}`
     );
 
-    const whatsappUrl = `https://wa.me/254110666172?text=${whatsappText}`;
+    const whatsappUrl = `https://wa.me/254723085103?text=${whatsappText}`;
 
     return NextResponse.json({
       success: true,

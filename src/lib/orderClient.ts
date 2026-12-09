@@ -13,7 +13,7 @@
  * `placeOrder` in `src/app/page.tsx`.
  */
 
-export const CAFE_WHATSAPP_NUMBER = "254110666172";
+export const CAFE_WHATSAPP_NUMBER = "254723085103";
 export const ORDERS_STORAGE_KEY = "spanishcafe:orders";
 
 /**
