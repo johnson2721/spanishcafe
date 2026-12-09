@@ -1,14 +1,33 @@
 # Menu photo credits
 
-Local menu photos (downscaled to 900px wide, JPEG q80) were sourced from these
-public recipe pages. Replace any file here with your own photo of the dish — the
-file name is what `src/lib/menuItems.ts` references.
+Every menu photo is stored locally (1000×750, JPEG q80) so the site never hotlinks
+a random host. Each file was visually checked against the dish it is used for.
+
+To change a picture, drop your own photo in this folder with the same file name —
+`src/lib/menuItems.ts` references the file name, nothing else.
 
 | File | Dish | Source |
 |------|------|--------|
-| `dengu.jpg` | Dengu (green grams stew) | https://weeatatlast.com/ndengu-mung-bean-curry/ |
-| `ugali-kienyeji.jpg` | Ugali with managu greens | https://www.chefadora.com/peggykim/the-green-and-grain-trio-ugali-managu-and-wimbi-harmony-paoh2vpbth |
-| `ugali-mara.jpg` | Ugali plate | https://www.earthriselive.org/countries/kenya/learn/ugali |
-| `uji.jpg` | Millet porridge | https://cultureatz.com/uji-kenyan-fermented-porridge/ |
-| `mukimo.jpg` | Mukimo | https://www.worldvision.org/hunger-news-stories/in-the-kitchen-mukimo-recipe |
+| `tea.jpg` | Tea (milky Kenyan chai, enamel mugs) | https://weeatatlast.com/kenyan-tangawizi-chai-ginger-tea/ |
+| `uji.jpg` | Uji (millet porridge) | https://cultureatz.com/uji-kenyan-fermented-porridge/ |
+| `milk-cup.jpg` | Milk (Cup) | https://www.vecteezy.com/free-photos/glass-of-milk |
+| `milk-litre.jpg` | Milk (Litre) | https://www.pexels.com/photo/glass-bottle-with-milk-on-table-5946755 |
 | `mala.jpg` | Mala (sour milk) | https://cookpad.com/eng/recipes/12944013 |
+| `mandazi.jpg` | Mandazi | https://www.jocooks.com/recipes/mandazi-african-donuts/ |
+| `chips.jpg` | Chips | https://theforkedspoon.com/french-fries |
+| `ugali.jpg` | Ugali | https://www.espritkitchen.com/ugali-kenyan/ |
+| `ugali-mara.jpg` | Ugali Mara | https://www.earthriselive.org/countries/kenya/learn/ugali |
+| `ugali-kienyeji.jpg` | Ugali Kienyeji (Managu) | https://www.chefadora.com/peggykim/the-green-and-grain-trio-ugali-managu-and-wimbi-harmony-paoh2vpbth |
+| `beans.jpg` | Beans (maharagwe ya nazi) | https://forkwardkitchen.com/recipes/maharagwe-ya-nazi-recipe-kenyan-coconut-beans |
+| `dengu.jpg` | Dengu (green grams) | https://weeatatlast.com/ndengu-mung-bean-curry/ |
+| `minji-mix.jpg` | Minji Mix (green peas) | https://www.foodandspice.com/2014/04/green-peas-in-tomato-coconut-gravy.html |
+| `githeri-mix.jpg` | Githeri Mix (maize + beans) | https://www.africanbites.com/githeri/ |
+| `mukimo.jpg` | Mukimo | https://www.worldvision.org/hunger-news-stories/in-the-kitchen-mukimo-recipe |
+| `sukuma-wiki.jpg` | Sukuma Wiki | https://foreignfork.com/sukuma-wiki/ |
+| `chapati.jpg` | Chapati | https://tastythriftytimely.com/kenyan-chapati-recipe-soft-flaky/ |
+| `eggs.jpg` | Eggs | https://www.familyfoodonthetable.com/hard-boiled-eggs/ |
+| `kienyeji-eggs.jpg` | Kienyeji Eggs | https://bellafam.co.ke/products/tray-of-eggs-kienyeji |
+
+Note: these are recipe-blog photos used here as placeholders. They are fine for a
+demo/preview, but for a commercial launch the café should swap in its own photos of
+its own plates — same file names, no code change needed.

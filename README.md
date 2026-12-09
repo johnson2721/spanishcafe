@@ -153,7 +153,7 @@ scripts/serve-static.mjs    # Local preview server for out/
 | Eggs | KSh 80 each |
 | Kienyeji Eggs | KSh 100 each |
 
-Menu photos for the new dishes live in `public/images/menu/` (see `CREDITS.md` for sources); the rest are served from Pexels.
+Every menu photo is stored locally in `public/images/menu/` (1000x750 JPEG) and referenced through `NEXT_PUBLIC_BASE_PATH`, so they work on GitHub Pages too. See `CREDITS.md` for the source of each picture.
 
 ---
 
