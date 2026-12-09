@@ -15,6 +15,7 @@
 - 💬 **WhatsApp hand-off** – every order produces a prefilled WhatsApp message for +254 110 666 172
 - 🧾 **Order numbers** – generated per order and saved in the browser for reference
 - 📧 **Optional server backend** – Postgres + Drizzle + Nodemailer in `backend/` (saves orders and emails the café when deployed to a Node host)
+- ✨ **Polished motion** – organised scroll reveals with staggered timing, animated hero (floating food emojis, drifting glow, shimmering headline), count-up stats, hover lift/zoom on cards, a "three friendly steps" strip, a live *open now* pill and today's hours highlighted — all disabled automatically for `prefers-reduced-motion`
 - 🔒 **Validation** – same checks in the browser and on the server
 
 ---

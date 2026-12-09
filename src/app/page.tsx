@@ -17,6 +17,118 @@ const ORDERS_API_ENDPOINT = process.env.NEXT_PUBLIC_ORDERS_API ?? "/api/orders";
 const sanitizePaymentMethod = (formData: Record<string, unknown>): string =>
   String(formData.paymentMethod ?? "").toLowerCase();
 
+// ===================== MOTION HELPERS =====================
+/** Adds `.in-view` to every [data-reveal] element the first time it scrolls in. */
+function useScrollReveal(deps: unknown[] = []) {
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add("js-anim");
+
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+
+    if (reduce || typeof IntersectionObserver === "undefined") {
+      elements.forEach((el) => el.classList.add("in-view"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -60px 0px" },
+    );
+
+    elements.forEach((el) => {
+      if (!el.classList.contains("in-view")) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+}
+
+/** Counts a number up from zero the first time it becomes visible. */
+function CountUp({ value, suffix = "", duration = 1300 }: { value: number; suffix?: string; duration?: number }) {
+  const [display, setDisplay] = useState(0);
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const started = useRef(false);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || typeof IntersectionObserver === "undefined") {
+      setDisplay(value);
+      return;
+    }
+
+    const run = () => {
+      const t0 = performance.now();
+      const tick = (now: number) => {
+        const progress = Math.min(1, (now - t0) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setDisplay(Math.round(value * eased));
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting || started.current) return;
+          started.current = true;
+          run();
+          observer.disconnect();
+        });
+      },
+      { threshold: 0.4 },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [value, duration]);
+
+  return (
+    <span ref={ref} className="tabnum">
+      {display}
+      {suffix}
+    </span>
+  );
+}
+
+/** Thin gradient bar that fills as the page is scrolled. */
+function ScrollProgress() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const update = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return (
+    <div className="scroll-progress" aria-hidden="true">
+      <span style={{ width: `${progress}%` }} />
+    </div>
+  );
+}
+
 // ===================== TYPES =====================
 interface CartItem {
   item: MenuItem;
@@ -137,6 +249,39 @@ function Navbar({ cartCount }: { cartCount: number }) {
   );
 }
 
+// ===================== OPEN NOW PILL =====================
+function OpenNowPill() {
+  const [label, setLabel] = useState<{ open: boolean; text: string } | null>(null);
+
+  useEffect(() => {
+    const check = () => {
+      const now = new Date();
+      const minutes = now.getHours() * 60 + now.getMinutes();
+      const open = minutes >= 6 * 60 && minutes < 22 * 60;
+      setLabel({
+        open,
+        text: open
+          ? `Open now — until 10 PM`
+          : minutes < 6 * 60
+            ? `Closed — opens 6 AM`
+            : `Closed — opens 6 AM tomorrow`,
+      });
+    };
+    check();
+    const timer = setInterval(check, 60000);
+    return () => clearInterval(timer);
+  }, []);
+
+  if (!label) return null;
+
+  return (
+    <div className={`open-pill ${label.open ? "open" : "closed"}`}>
+      <span className="open-dot" aria-hidden="true" />
+      {label.text}
+    </div>
+  );
+}
+
 // ===================== HERO =====================
 function Hero() {
   const scrollToOrder = (e: React.MouseEvent) => {
@@ -152,10 +297,30 @@ function Hero() {
     <section id="home" className="hero">
       <div className="hero-bg" />
       <div className="hero-overlay" />
+      <div className="hero-glow hero-glow-1" aria-hidden="true" />
+      <div className="hero-glow hero-glow-2" aria-hidden="true" />
+
+      {/* Friendly floating food emojis */}
+      <div className="hero-emojis" aria-hidden="true">
+        {[
+          { emoji: "🍵", className: "emoji-1" },
+          { emoji: "🫓", className: "emoji-2" },
+          { emoji: "🍟", className: "emoji-3" },
+          { emoji: "🥚", className: "emoji-4" },
+          { emoji: "🌿", className: "emoji-5" },
+          { emoji: "☕", className: "emoji-6" },
+        ].map((e) => (
+          <span key={e.className} className={`hero-emoji ${e.className}`}>{e.emoji}</span>
+        ))}
+      </div>
+
       <div className="hero-content">
-        <div className="hero-badge">
-          <i className="fas fa-star" style={{ color: "var(--yellow)" }} />
-          Serving since 2020 – Nairobi, Kenya
+        <div className="hero-badges">
+          <div className="hero-badge">
+            <i className="fas fa-star" style={{ color: "var(--yellow)" }} />
+            Serving since 2020 – Nairobi, Kenya
+          </div>
+          <OpenNowPill />
         </div>
         <h1 className="hero-title">
           WELCOME TO<br />
@@ -195,13 +360,15 @@ function StatsBar() {
     <div className="stats-bar">
       <div className="stats-grid">
         {[
-          { number: "500+", label: "Happy Customers" },
-          { number: "15+", label: "Menu Items" },
-          { number: "6AM", label: "We Open" },
-          { number: "10PM", label: "We Close" },
-        ].map((s) => (
-          <div key={s.label} className="stat-item">
-            <span className="stat-number">{s.number}</span>
+          { value: 500, suffix: "+", label: "Happy Customers" },
+          { value: 15, suffix: "+", label: "Menu Items" },
+          { value: 6, suffix: "AM", label: "We Open" },
+          { value: 10, suffix: "PM", label: "We Close" },
+        ].map((s, i) => (
+          <div key={s.label} className="stat-item" data-reveal style={{ ["--d" as string]: `${i * 90}ms` }}>
+            <span className="stat-number">
+              <CountUp value={s.value} suffix={s.suffix} />
+            </span>
             <span className="stat-label">{s.label}</span>
           </div>
         ))}
@@ -210,10 +377,56 @@ function StatsBar() {
   );
 }
 
+// ===================== HOW IT WORKS =====================
+const howSteps = [
+  {
+    icon: "🧺",
+    title: "Pick your meal",
+    text: "Tap what you fancy from the menu — your total adds up automatically.",
+  },
+  {
+    icon: "📱",
+    title: "Pay with M-PESA",
+    text: "One tap opens our Lipwa page with the exact amount already filled in.",
+  },
+  {
+    icon: "😋",
+    title: "Relax & enjoy",
+    text: "We cook it fresh and send the order straight to the kitchen on WhatsApp.",
+  },
+];
+
+function HowItWorks() {
+  return (
+    <section className="how-section" aria-label="How ordering works">
+      <div className="section-container">
+        <div className="how-heading" data-reveal>
+          <span className="how-kicker">👋 It&apos;s easy — really</span>
+          <h2 className="how-title-main">Three friendly steps to a hot meal</h2>
+        </div>
+        <div className="how-grid">
+          {howSteps.map((step, i) => (
+            <div key={step.title} className="how-card" data-reveal style={{ ["--d" as string]: `${i * 110}ms` }}>
+              <div className="how-card-top">
+                <span className="how-step">Step {i + 1}</span>
+                <span className="how-icon" aria-hidden="true">{step.icon}</span>
+              </div>
+              <div className="how-title">{step.title}</div>
+              <p className="how-text">{step.text}</p>
+              {i < howSteps.length - 1 && <span className="how-arrow" aria-hidden="true">→</span>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ===================== MENU CARD =====================
-function MenuCard({ item, cartItem, onToggle, onQtyChange }: {
+function MenuCard({ item, cartItem, index, onToggle, onQtyChange }: {
   item: MenuItem;
   cartItem: CartItem | undefined;
+  index: number;
   onToggle: (id: string) => void;
   onQtyChange: (id: string, delta: number) => void;
 }) {
@@ -221,7 +434,10 @@ function MenuCard({ item, cartItem, onToggle, onQtyChange }: {
   const qty = cartItem?.quantity ?? 1;
 
   return (
-    <div className={`menu-card ${selected ? "menu-card-selected" : ""}`}>
+    <div
+      className={`menu-card ${selected ? "menu-card-selected" : ""}`}
+      style={{ ["--i" as string]: index }}
+    >
       <div className="menu-card-img-wrap">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={item.image} alt={item.name} className="menu-card-img" loading="lazy" />
@@ -280,7 +496,7 @@ function MenuSection({ cart, onToggle, onQtyChange }: {
   return (
     <section id="menu" className="section menu-bg">
       <div className="section-container">
-        <div className="section-header">
+        <div className="section-header" data-reveal>
           <div className="section-badge">
             <i className="fas fa-utensils" />
             Our Menu
@@ -290,7 +506,7 @@ function MenuSection({ cart, onToggle, onQtyChange }: {
             Every meal is freshly prepared with quality ingredients at prices that won't break the bank.
           </p>
         </div>
-        <div className="category-filter">
+        <div className="category-filter" data-reveal style={{ ["--d" as string]: "80ms" }}>
           {allCats.map((cat) => (
             <button
               key={cat}
@@ -301,11 +517,12 @@ function MenuSection({ cart, onToggle, onQtyChange }: {
             </button>
           ))}
         </div>
-        <div className="menu-grid">
-          {filtered.map((item) => (
+        <div className="menu-grid" data-reveal>
+          {filtered.map((item, i) => (
             <MenuCard
-              key={item.id}
+              key={`${activeCategory}-${item.id}`}
               item={item}
+              index={i}
               cartItem={cart.get(item.id)}
               onToggle={onToggle}
               onQtyChange={onQtyChange}
@@ -333,7 +550,7 @@ function Gallery() {
   return (
     <section id="gallery" className="section gallery-bg">
       <div className="section-container">
-        <div className="section-header">
+        <div className="section-header" data-reveal>
           <div className="section-badge">
             <i className="fas fa-images" />
             Gallery
@@ -345,7 +562,12 @@ function Gallery() {
         </div>
         <div className="gallery-grid">
           {galleryImages.map((img, i) => (
-            <div key={i} className="gallery-item">
+            <div
+              key={i}
+              className="gallery-item"
+              data-reveal
+              style={{ ["--d" as string]: `${(i % 4) * 90}ms` }}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={img.src} alt={img.label} loading="lazy" />
               <div className="gallery-overlay">
@@ -371,7 +593,7 @@ function OrderSummary({ cart, grandTotal, isLoading, onPlaceOrder, onClearOrder 
   const selectedItems = Array.from(cart.values()).filter((c) => c.selected);
 
   return (
-    <div className="order-summary-card">
+    <div className="order-summary-card" data-reveal style={{ ["--d" as string]: "120ms" }}>
       <div className="summary-header">
         <div className="summary-title">
           <i className="fas fa-receipt" />
@@ -707,7 +929,7 @@ function OrderForm({
     ) : null;
 
   return (
-    <div className="order-form-card">
+    <div className="order-form-card" data-reveal>
       {/* Customer Details */}
       <div className="form-section">
         <div className="form-section-title">
@@ -990,11 +1212,18 @@ function OrderForm({
 
 // ===================== CONTACT =====================
 function Contact() {
+  const [todayIndex, setTodayIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    // Monday = 0 … Sunday = 6
+    setTodayIndex((new Date().getDay() + 6) % 7);
+  }, []);
+
   return (
     <section id="contact" className="section contact-bg">
       <div className="section-container">
         <div className="contact-grid">
-          <div>
+          <div data-reveal>
             <div className="section-badge" style={{ background: "rgba(230,126,34,0.2)", color: "var(--orange)" }}>
               <i className="fas fa-phone-alt" />
               Get In Touch
@@ -1009,8 +1238,8 @@ function Contact() {
                 { icon: "fa-envelope", label: "Email Address", value: "ddeltaj@gmail.com" },
                 { icon: "fa-clock", label: "Opening Hours", value: "6:00 AM – 10:00 PM" },
                 { icon: "fa-calendar-alt", label: "Operating Days", value: "Monday – Sunday" },
-              ].map((item) => (
-                <div key={item.label} className="contact-item">
+              ].map((item, i) => (
+                <div key={item.label} className="contact-item" data-reveal style={{ ["--d" as string]: `${i * 90}ms` }}>
                   <div className="contact-item-icon">
                     <i className={`fas ${item.icon}`} />
                   </div>
@@ -1023,7 +1252,7 @@ function Contact() {
             </div>
           </div>
 
-          <div className="contact-hours-card">
+          <div className="contact-hours-card" data-reveal style={{ ["--d" as string]: "120ms" }}>
             <div className="hours-icon">⏰</div>
             <div className="hours-title">Opening Hours</div>
             {[
@@ -1034,8 +1263,8 @@ function Contact() {
               ["Friday", "6:00 AM – 10:00 PM"],
               ["Saturday", "6:00 AM – 10:00 PM"],
               ["Sunday", "6:00 AM – 10:00 PM"],
-            ].map(([day, time]) => (
-              <div key={day} className="hours-row">
+            ].map(([day, time], i) => (
+              <div key={day} className={`hours-row ${todayIndex === i ? "hours-row-today" : ""}`}>
                 <span className="hours-day">{day}</span>
                 <span className="hours-time">{time}</span>
               </div>
@@ -1068,7 +1297,7 @@ function Footer() {
     <>
       <hr className="divider" />
       <footer className="footer">
-        <div className="footer-text">
+        <div className="footer-text" data-reveal>
           <p style={{ fontSize: 22, marginBottom: 6 }}>☕</p>
           <p>
             © 2026 <span className="footer-brand">SPANISH CAFE</span>
@@ -1121,6 +1350,8 @@ function FloatingButtons({ whatsappUrl }: { whatsappUrl: string }) {
 
 // ===================== MAIN PAGE =====================
 export default function Home() {
+  useScrollReveal([]);
+
   const [cart, setCart] = useState<Map<string, CartItem>>(() => {
     const initial = new Map<string, CartItem>();
     menuItems.forEach((item) => {
@@ -1250,17 +1481,19 @@ export default function Home() {
 
   return (
     <>
+      <ScrollProgress />
       <ToastContainer toasts={toasts} onRemove={removeToast} />
       <Navbar cartCount={cartCount} />
       <Hero />
       <StatsBar />
+      <HowItWorks />
       <MenuSection cart={cart} onToggle={toggleItem} onQtyChange={changeQty} />
       <Gallery />
 
       {/* ORDER SECTION */}
       <section id="order" className="section order-bg">
         <div className="section-container">
-          <div className="section-header">
+          <div className="section-header" data-reveal>
             <div className="section-badge">
               <i className="fas fa-shopping-cart" />
               Place Your Order
