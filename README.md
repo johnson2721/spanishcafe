@@ -13,6 +13,7 @@
 - 🛒 **Live Order Summary** – cart with quantities and a running grand total
 - 📱 **M-PESA payments** – PayHero **Lipwa** payment page (`lipwa.link/10283`) with the order total and reference pre-filled, plus the Pochi la Biashara details and confirmation-code capture
 - 💬 **WhatsApp hand-off** – every order produces a prefilled WhatsApp message for +254 723 085 103
+- ✉️ **Automatic order email** – each order is also posted to the café inbox (ddeltaj@gmail.com) through FormSubmit, which needs no API key on a static site. First order only: confirm the activation email that FormSubmit sends to that address.
 - 🧾 **Order numbers** – generated per order and saved in the browser for reference
 - 📧 **Optional server backend** – Postgres + Drizzle + Nodemailer in `backend/` (saves orders and emails the café when deployed to a Node host)
 - ✨ **Polished motion** – organised scroll reveals with staggered timing, animated hero (floating food emojis, drifting glow, shimmering headline), count-up stats, hover lift/zoom on cards, a "three friendly steps" strip, a live *open now* pill and today's hours highlighted — all disabled automatically for `prefers-reduced-motion`

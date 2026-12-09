@@ -17,6 +17,18 @@ export const CAFE_WHATSAPP_NUMBER = "254723085103";
 export const ORDERS_STORAGE_KEY = "spanishcafe:orders";
 
 /**
+ * Every order is emailed here automatically when it is placed.
+ *
+ * The published site is static, so there is no server to send mail. FormSubmit
+ * (https://formsubmit.co) accepts a plain POST with no API key and forwards it
+ * as an email — that is what keeps "the kitchen gets an email" working on
+ * GitHub Pages. The very first submission triggers a one-time activation email
+ * to this address; after it is confirmed, every later order is delivered.
+ */
+export const ORDER_NOTIFY_EMAIL = "ddeltaj@gmail.com";
+const ORDER_EMAIL_ENDPOINT = `https://formsubmit.co/ajax/${ORDER_NOTIFY_EMAIL}`;
+
+/**
  * PayHero "Lipwa" payment page for the café's M-PESA channel.
  * `?amount=` pre-fills the amount on the payment page (verified against the live
  * link), `?reference=` tags the payment so it reconciles to the order number.
@@ -65,6 +77,8 @@ export interface OrderOutcome {
   orderNumber?: string;
   grandTotal?: number;
   whatsappUrl?: string;
+  /** `mailto:` fallback that carries the whole order to the café's inbox. */
+  emailLink?: string;
   /** Pre-filled Lipwa (M-PESA) payment page for this order, when M-PESA is chosen. */
   lipwaUrl?: string;
   delivery?: "server" | "whatsapp";
@@ -101,6 +115,40 @@ export function submittedAtLabel(date = new Date()): string {
   }
 }
 
+/** Plain-text order, used for both WhatsApp and email. */
+export function buildOrderText(
+  payload: OrderPayload,
+  items: OrderItemInput[],
+  orderNumber: string,
+  grandTotal: number,
+  submittedAt: string,
+): string {
+  const itemLines = items
+    .map((item) => `  - ${item.name} x${item.quantity} = KSh ${item.subtotal}`)
+    .join("\n");
+
+  return (
+    `NEW ORDER — SPANISH CAFE\n` +
+    `Order number: ${orderNumber}\n` +
+    `Placed: ${submittedAt}\n\n` +
+    `CUSTOMER\n` +
+    `Name: ${sanitize(payload.customerName) || "-"}\n` +
+    `Phone: ${sanitize(payload.customerPhone) || "-"}\n` +
+    (payload.customerEmail ? `Email: ${sanitize(payload.customerEmail)}\n` : "") +
+    `Order type: ${sanitize(payload.orderType).replace("_", " ")}\n` +
+    (payload.tableNumber ? `Table: ${sanitize(payload.tableNumber)}\n` : "") +
+    (payload.deliveryAddress ? `Delivery address: ${sanitize(payload.deliveryAddress)}\n` : "") +
+    `\nITEMS\n${itemLines}\n\n` +
+    `TOTAL: KSh ${grandTotal}\n\n` +
+    `PAYMENT\n` +
+    `Method: ${sanitize(payload.paymentMethod).toUpperCase()}\n` +
+    (payload.paymentMethod === "mpesa" && payload.mpesaConfirmationCode
+      ? `M-PESA code: ${sanitize(payload.mpesaConfirmationCode)}\n`
+      : "") +
+    (payload.specialInstructions ? `\nNOTES\n${sanitize(payload.specialInstructions)}\n` : "")
+  );
+}
+
 export function buildWhatsAppUrl(
   payload: OrderPayload,
   items: OrderItemInput[],
@@ -108,25 +156,87 @@ export function buildWhatsAppUrl(
   grandTotal: number,
   submittedAt: string,
 ): string {
-  const itemLines = items.map((item) => `• ${item.name} x${item.quantity} = KSh ${item.subtotal}`).join("\n");
+  const text = buildOrderText(payload, items, orderNumber, grandTotal, submittedAt);
+  return `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
 
-  const text = encodeURIComponent(
-    `🛒 *ORDER FROM SPANISH CAFE*\n\n` +
-      `Order #: ${orderNumber}\n` +
-      `Name: ${sanitize(payload.customerName)}\n` +
-      `Phone: ${sanitize(payload.customerPhone)}\n` +
-      `Order Type: ${sanitize(payload.orderType)}\n` +
-      (payload.deliveryAddress ? `Address: ${sanitize(payload.deliveryAddress)}\n` : "") +
-      (payload.tableNumber ? `Table: ${sanitize(payload.tableNumber)}\n` : "") +
-      `\n*Items:*\n${itemLines}\n\n` +
-      `*Grand Total: KSh ${grandTotal}*\n\n` +
-      `Payment: ${sanitize(payload.paymentMethod).toUpperCase()}\n` +
-      `${payload.mpesaConfirmationCode ? `M-PESA Code: ${sanitize(payload.mpesaConfirmationCode)}\n` : ""}` +
-      `${payload.specialInstructions ? `Notes: ${sanitize(payload.specialInstructions)}\n` : ""}` +
-      `Date: ${submittedAt}`,
-  );
+/** Fallback for when the automatic email cannot be sent: opens the customer's mail app. */
+export function buildOrderMailtoUrl(
+  payload: OrderPayload,
+  items: OrderItemInput[],
+  orderNumber: string,
+  grandTotal: number,
+  submittedAt: string,
+): string {
+  const subject = `New order ${orderNumber} — KSh ${grandTotal} — SPANISH CAFE`;
+  const body = buildOrderText(payload, items, orderNumber, grandTotal, submittedAt);
+  return `mailto:${ORDER_NOTIFY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
-  return `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${text}`;
+export interface EmailOutcome {
+  ok: boolean;
+  message: string;
+}
+
+/**
+ * Sends the order to the café's inbox through FormSubmit. Never throws — the
+ * UI shows the outcome and offers the mailto fallback.
+ */
+export async function emailOrder(
+  payload: OrderPayload,
+  items: OrderItemInput[],
+  orderNumber: string,
+  grandTotal: number,
+  submittedAt: string,
+): Promise<EmailOutcome> {
+  const fields: Record<string, string> = {
+    _subject: `New order ${orderNumber} — KSh ${grandTotal} — SPANISH CAFE`,
+    _template: "table",
+    _captcha: "false",
+    "Order number": orderNumber,
+    "Placed": submittedAt,
+    "Customer name": sanitize(payload.customerName),
+    "Customer phone": sanitize(payload.customerPhone),
+    "Customer email": sanitize(payload.customerEmail),
+    "Order type": sanitize(payload.orderType).replace("_", " "),
+    "Table": sanitize(payload.tableNumber),
+    "Delivery address": sanitize(payload.deliveryAddress),
+    "Items": items.map((item) => `${item.name} x${item.quantity} = KSh ${item.subtotal}`).join(" | "),
+    "Total (KSh)": String(grandTotal),
+    "Payment method": sanitize(payload.paymentMethod).toUpperCase(),
+    "M-PESA code": sanitize(payload.mpesaConfirmationCode),
+    "Notes": sanitize(payload.specialInstructions),
+    "Full order": buildOrderText(payload, items, orderNumber, grandTotal, submittedAt),
+  };
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+
+  try {
+    const res = await fetch(ORDER_EMAIL_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(fields),
+      signal: controller.signal,
+    });
+    const raw = await res.text();
+    let parsed: { success?: boolean | string; message?: string } | null = null;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      parsed = null;
+    }
+    const accepted = parsed?.success === true || parsed?.success === "true";
+    if (accepted) return { ok: true, message: `Order emailed to ${ORDER_NOTIFY_EMAIL}.` };
+    return {
+      ok: false,
+      message: parsed?.message || "The email service did not confirm delivery.",
+    };
+  } catch {
+    return { ok: false, message: "Could not reach the email service." };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 /**
@@ -180,6 +290,7 @@ export function createOrderLocally(payload: OrderPayload): OrderOutcome {
   const orderNumber = generateOrderNumber();
   const submittedAt = submittedAtLabel();
   const whatsappUrl = buildWhatsAppUrl(payload, items, orderNumber, grandTotal, submittedAt);
+  const emailLink = buildOrderMailtoUrl(payload, items, orderNumber, grandTotal, submittedAt);
   const lipwaUrl = paymentMethod === "mpesa" ? buildLipwaUrl(grandTotal, orderNumber) : undefined;
 
   saveOrderLocally({
@@ -188,6 +299,7 @@ export function createOrderLocally(payload: OrderPayload): OrderOutcome {
     orderNumber,
     grandTotal,
     whatsappUrl,
+    emailLink,
     lipwaUrl,
     delivery: "whatsapp",
     id: orderNumber,
@@ -203,6 +315,7 @@ export function createOrderLocally(payload: OrderPayload): OrderOutcome {
     orderNumber,
     grandTotal,
     whatsappUrl,
+    emailLink,
     lipwaUrl,
     delivery: "whatsapp",
   };
