@@ -535,16 +535,21 @@ function MenuSection({ cart, onToggle, onQtyChange }: {
 }
 
 // ===================== GALLERY =====================
-const galleryImages = [
-  { src: "https://images.pexels.com/photos/30119016/pexels-photo-30119016.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=400", label: "Our Spreads" },
-  { src: "https://images.pexels.com/photos/17486836/pexels-photo-17486836.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=400&w=400", label: "Traditional Meals" },
-  { src: "https://images.pexels.com/photos/32612769/pexels-photo-32612769.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=400&w=400", label: "Beans & Rice" },
-  { src: "https://images.pexels.com/photos/5041473/pexels-photo-5041473.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=400&w=400", label: "Crispy Chips" },
-  { src: "https://images.pexels.com/photos/8696759/pexels-photo-8696759.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=400&w=400", label: "Hot Tea" },
-  { src: "https://images.pexels.com/photos/20067069/pexels-photo-20067069.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=400", label: "Snacks" },
-  { src: "https://images.pexels.com/photos/20434734/pexels-photo-20434734.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=400&w=400", label: "Kenyan Cuisine" },
-  { src: "https://images.pexels.com/photos/17486827/pexels-photo-17486827.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=400&w=400", label: "Vegetables" },
+const galleryIds = [
+  "dengu",
+  "ugali_kienyeji",
+  "mukimo",
+  "uji",
+  "ugali_mara",
+  "mala",
+  "chips",
+  "tea",
 ];
+
+const galleryImages = galleryIds.map((id) => {
+  const item = menuItems.find((entry) => entry.id === id) ?? menuItems[0];
+  return { src: item.image, label: item.name };
+});
 
 function Gallery() {
   return (
